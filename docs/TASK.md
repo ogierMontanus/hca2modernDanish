@@ -78,3 +78,7 @@ changes, which are separate pipeline stages):
   silent/assimilated `e`/`d`, and `x→ks` — all attested in
   `historical_variants.tsv` and *Ret og Skrift*, not yet promoted into
   `rules.tsv`.
+
+## See also
+
+- [`TASK-drama-1500-1730.md`](TASK-drama-1500-1730.md) — the same machinery idea applied to Danish drama 1500–1730 (`run_drama.py`), with the LHS guidelines as specification and its own rule table.

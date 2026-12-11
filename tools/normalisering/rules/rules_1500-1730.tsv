@@ -1,0 +1,64 @@
+# Grapheme rules for Danish 1500-1730 (drama task). Engine: tools/period_engine.py.
+# Applied to the lower-cased word, in this order, each ONCE (no fixpoint, so the
+# table cannot loop). A target may list alternatives with |, in preference order
+# (the unchanged form first where the rule is uncertain); the first candidate
+# that DDO knows wins. Regex: Python re, \1 = group 1.
+# lhs  = section of LHS, Retningslinjer for ortografisk modernisering (DSL 2016)
+# rp   = retskrivningsproblem in H. Galberg Jacobsen, Ret og Skrift (2010), bd. 2, RP table
+# cite = DSH<n> = dansksproghistorie.dk/<n> (extra material to Dansk Sproghistorie bd. 2);
+#        RoS = Ret og Skrift
+#id	pattern	target	lhs	rp	cite	enabled
+P00	ô	o	2		interjection ô = o (diacritic without value)	1
+P01	[ėēê]	e	2		diacritic without value in modern spelling	1
+P02	ö	ø	2	RP11	RoS RP11 (one ø sign)	1
+P03	ß	ss|s	2		DSH41 (sz/ß for s); ß for skilling is LHS §13, handled in context	1
+P04	w	v	2	RP7	DSH41 (W/w: wi, Wijsdom, wthen)	1
+P05	^hu(?=[aeioyæøå])	hv	2		DSH51 (hv- spelt hu-/w-: wor)	1
+P06	uo	o|uo	2		u as glide (guode, guodtz)	1
+P07	sch	sk	2		DSH51 (Schandelbor = Skanderborg)	1
+P08	(?<=[aeiouyæøå])ck(?=[aeiouyæøå])	kk	2	RP5	DSH41 (C/c: trycke -> trykke)	1
+P09	ck	k	2	RP7	DSH41 (C/c: hvilcke -> hvilke)	1
+P10	ch	k|g	2	RP7	DSH51 (ch for k/g: dach = dag)	1
+P11	dtz	ds	2		DSH41 (guthz; tz for s)	1
+P12	tz	s|ts	2	RP7	DSH41 (tz: Disputatz)	1
+P13	z	s	2	RP7	DSH41 (sz: szig)	1
+P14	th	t|tt	2	RP21	RoS RP21 (stumt h: Throne -> trone); DSH38	1
+P15	ph	f	2	RP8	RoS RP8 (philosophere -> filosofere)	1
+P16	q[vu]	kv	2	RP7	RoS RP7 (Qvinde -> kvinde); DSH41 (Q/q)	1
+P17	x	ks	2	RP7	RoS RP7 (voxe -> vokse); DSH41 (X/x: strax)	1
+P18	(?<=[aeiouyæøå])ct	gt|kt	2	RP7	DSH41 (C/c: acte -> agte)	1
+P19	c(?=[eiy])	s	2	RP8	RoS RP8 (fremmede bogstaver)	1
+P20	c	k|g	2	RP7	DSH41 (C/c: oc -> og)	1
+P21	gh(?!ed)	g	2		gh for g (not the suffix -ighed)	1
+P22	dh	d	2			1
+P23	^v(?=[bcdfgklmnprstvz])	u|v	2		DSH41/51 (u/v by position: wthen = uden)	1
+P24	ff[uv](?=[aeiouyæøå])	v	2	RP22	DSH51 (ff/fu for v: haffue = have)	1
+P25	(?<=[aeiouyæøålr])u(?=[aeiouyæøå])	v|u	2		u for consonantal v between vowels	1
+P26	^([stkd])u(?=[aeiæø])	\1v|\1u	2		u for v after initial consonant (suare, suerd)	1
+P26a	^u(?=[aeiouyæøå])	v|u	2		DSH41 (u/v by position: uist = vist)	1
+P27	ff	f|v|ff	2	RP5	RoS RP5 (dobbeltkonsonant)	1
+P28	aa	å	2	RP12	RoS RP12 (aa -> å)	1
+P29	ae	æ|ae	2		ae for æ (aere)	1
+P30	(?<=[eøa])y	j|y	2	RP17	RoS RP17 (Øye -> øje)	1
+P31	(?<=[eøa])i(?=[^aeiouyæøå]|$)	j|i	2	RP17	RoS RP17 (feie -> feje); ei/øi for ej/øj	1
+P32	ij	j|i|ij	2		ij for i/j (eij, vijs)	1
+P33	iu	y|ju|iu	2	RP15	i/j and u/y (siugdom, diur)	1
+P34	^i(?=[aeoøuyæå])	j|i	2	RP15	DSH51 (i for j: ieg)	1
+P35	^(sk|g|k)i(?=[eæøaåou])	\1|\1j|\1i	2	RP6	RoS RP6 (palatal i after g/k/sk dropped: giøre -> gøre, skiøn -> skøn)	1
+P35a	^(st|sp|h|t|b|f|p|l|n|d|s|m|v|r)i(?=[eæøaåou])	\1j|\1i|\1	2	RP15	RoS RP15 (i for j-sound: Stierne -> stjerne, hiem -> hjem)	1
+P36	(?<=.[gk])i(?=[eæøa])	|j|i	2	RP6	RoS RP6 (igien -> igen, begiere -> begære)	1
+P37	^([^aeiouyæøå]*)e(?=[rdlnmgsk])	\1e|\1æ	2	RP13	RoS RP13 (e/æ for short æ: hielpe -> hjælpe)	1
+P38	(?<=[gkj])e(?=r)	e|æ	2	RP13	RoS RP13 (begiere -> begære)	1
+P39	(?<=[^aeiouyæøå])j(?=[^aeiouyæøå]|$)	i	2		DSH51 (i/j/y interchangeable: ieg, Y dach)	1
+P40	^ss	s	2		doubled initial s (ssom, ssandelig)	1
+P41	([bdfgklmnprst])\1(?=[bdfghjklmnpqrstvxz])	\1|\1\1	2	RP5	RoS RP5 (tappre -> tapre)	1
+P42	([bdfgklmnprst])\1$	\1|\1\1	2	RP5	RoS RP5; final double consonant (vill, oss)	1
+P43	([bdfgklmnprst])\1(?=[aeiouyæøå])	\1\1|\1	2	RP5	double consonant after a long vowel (thienne, hørre)	1
+P44	nds	ns|nds	2	RP19	RoS RP19 (stumt d in nds: gandsche)	1
+P45	dt$	t|dt|d	2	RP18	RoS RP18 (stumt d: tidt -> tit)	1
+P46	dt(?=.)	t|d	2	RP18	RoS RP18	1
+P47	nd$	nd|n	2	RP18	RoS RP18 (stumt d: kand -> kan)	1
+P48	([eiuyo])\1	\1\1|\1	2	RP3	RoS RP3 (dobbeltvokal: heel -> hel)	1
+P49	(?<=[lnd])ie$	je|ie	2	RP16	RoS RP16 (Lillie -> lilje)	1
+P50	^(.*[aeiouyæøå].*[^aeiouyæøå])i(s|t|r|n|ns|ne|de|nd)$	\1e\2|\1i\2	11		unstressed i for e in endings of words of 2+ syllables (landit, dieris, førind)	1
+P51	(?<=[aeiouyæøå])e(r?)$	e\1|\1	2	RP24	RoS RP24 (e after stressed vowel: døe, troer)	1
